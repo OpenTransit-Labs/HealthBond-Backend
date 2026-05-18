@@ -1,98 +1,578 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 🌍 HealthBond Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+HealthBond decentralized vaccination verification platform built on Stellar blockchain technology.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The backend powers:
 
-## Description
+* vaccination credential issuance
+* DID identity management
+* QR verification
+* issuer governance
+* encrypted storage workflows
+* blockchain anchoring
+* revocation systems
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+Immunova combines public health infrastructure with decentralized identity and verifiable credentials to create secure, tamper-proof vaccination verification.
 
-## Project setup
+---
 
-```bash
-$ pnpm install
+# ✨ Core Features
+
+## Credential Management
+
+* Issue vaccination credentials
+* Revoke compromised credentials
+* Verify credential authenticity
+* Track vaccine batches
+* Generate QR verification payloads
+
+---
+
+## Identity & Authentication
+
+* DID-based identity system
+* Wallet signature authentication
+* Role-based access control
+* Guardian delegation support
+
+---
+
+## Blockchain Integration
+
+* Stellar integration
+* Soroban smart contract interaction
+* Credential hash anchoring
+* On-chain revocation verification
+
+---
+
+## Security Features
+
+* Encrypted metadata handling
+* Secure IPFS uploads
+* Signature verification
+* Verification audit logs
+* Issuer validation
+
+---
+
+# 🏗 Tech Stack
+
+## Core Backend
+
+* Node.js
+* NestJS
+* TypeScript
+
+---
+
+## Database
+
+* PostgreSQL
+* Prisma ORM
+
+---
+
+## Blockchain
+
+* Stellar SDK
+* Soroban SDK
+
+---
+
+## Storage
+
+* IPFS
+* Pinata SDK
+
+---
+
+## Authentication
+
+* JWT
+* Wallet signature verification
+* Passport.js
+
+---
+
+## Queue & Background Jobs
+
+* Redis
+* BullMQ
+
+---
+
+## Validation
+
+* Zod
+* class-validator
+
+---
+
+# 📂 Project Structure
+
+```bash id="v5r82r"
+backend/
+│
+├── src/
+│   ├── auth/
+│   ├── users/
+│   ├── issuers/
+│   ├── credentials/
+│   ├── verification/
+│   ├── qr/
+│   ├── blockchain/
+│   ├── ipfs/
+│   ├── did/
+│   ├── governance/
+│   ├── analytics/
+│   ├── notifications/
+│   ├── common/
+│   ├── config/
+│   └── utils/
+│
+├── prisma/
+├── contracts/
+├── scripts/
+├── tests/
+├── docker/
+├── .env
+├── package.json
+└── README.md
 ```
 
-## Compile and run the project
+---
 
-```bash
-# development
-$ pnpm run start
+# 🔐 Authentication Architecture
 
-# watch mode
-$ pnpm run start:dev
+HealthBond uses wallet-based authentication.
 
-# production mode
-$ pnpm run start:prod
+## Login Flow
+
+```text id="jlwm6u"
+User connects Stellar wallet
+        ↓
+Backend generates nonce
+        ↓
+User signs nonce
+        ↓
+Backend verifies signature
+        ↓
+JWT token issued
 ```
 
-## Run tests
+---
 
-```bash
-# unit tests
-$ pnpm run test
+# 🪪 Credential Issuance Flow
 
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+```text id="1r6sy0"
+Issuer submits vaccine record
+        ↓
+Backend validates issuer
+        ↓
+Credential metadata encrypted
+        ↓
+Uploaded to IPFS
+        ↓
+Hash generated
+        ↓
+Hash anchored on Stellar
+        ↓
+QR payload generated
+        ↓
+Credential issued
 ```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+# 📱 Verification Flow
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+```text id="g3j6sq"
+Verifier scans QR
+        ↓
+Backend extracts payload
+        ↓
+Validate issuer signature
+        ↓
+Check blockchain hash
+        ↓
+Check revocation registry
+        ↓
+Return verification result
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+---
 
-## Resources
+# 🧠 DID Identity Model
 
-Check out a few resources that may come in handy when working with NestJS:
+## DID Format
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```text id="8l59x5"
+did:stellar:wallet_address
+```
 
-## Support
+Example:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```text id="vbwzyj"
+did:stellar:GABCD123456789
+```
 
-## Stay in touch
+---
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+# 🔑 User Roles
 
-## License
+## Super Admin
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+* system governance
+* issuer approvals
+* emergency revocations
+
+---
+
+## Regional Admin
+
+* regional hospital management
+* local issuer approvals
+
+---
+
+## Issuer
+
+* hospitals
+* clinics
+* NGOs
+* laboratories
+
+---
+
+## Verifier
+
+* airports
+* schools
+* border agencies
+
+---
+
+## Patient
+
+* credential owner
+* QR presenter
+
+---
+
+# ⚙️ Environment Variables
+
+Create a `.env` file:
+
+```env id="bhzb93"
+PORT=5000
+
+DATABASE_URL=
+
+JWT_SECRET=
+
+REDIS_URL=
+
+STELLAR_NETWORK=testnet
+STELLAR_SECRET_KEY=
+
+PINATA_API_KEY=
+PINATA_SECRET_API_KEY=
+
+ENCRYPTION_SECRET=
+```
+
+---
+
+# 🚀 Getting Started
+
+# 1. Clone Repository
+
+```bash id="7snvcg"
+git clone https://github.com/yourusername/immunova-backend.git
+```
+
+---
+
+# 2. Install Dependencies
+
+```bash id="jlwmk6"
+npm install
+```
+
+---
+
+# 3. Configure Environment
+
+Create `.env`.
+
+---
+
+# 4. Run Database Migrations
+
+```bash id="dz5xyj"
+npx prisma migrate dev
+```
+
+---
+
+# 5. Start Redis
+
+```bash id="jfz95u"
+docker-compose up redis
+```
+
+---
+
+# 6. Run Development Server
+
+```bash id="vfcd1j"
+npm run start:dev
+```
+
+---
+
+# 🧪 Scripts
+
+```bash id="lw3g1n"
+npm run start:dev
+npm run build
+npm run start:prod
+npm run lint
+npm run test
+```
+
+---
+
+# 🗄 Database Tables
+
+## Core Tables
+
+* users
+* issuers
+* vaccine_credentials
+* revocations
+* vaccine_batches
+* verification_logs
+* audit_logs
+
+---
+
+# 🔗 API Modules
+
+## Auth Module
+
+Handles:
+
+* wallet authentication
+* JWT issuance
+* signature validation
+
+---
+
+## Issuer Module
+
+Handles:
+
+* issuer registration
+* issuer verification
+* governance approval
+
+---
+
+## Credential Module
+
+Handles:
+
+* vaccine credential issuance
+* metadata generation
+* revocation logic
+
+---
+
+## Verification Module
+
+Handles:
+
+* QR verification
+* blockchain verification
+* revocation checks
+
+---
+
+## Blockchain Module
+
+Handles:
+
+* Soroban interaction
+* Stellar transactions
+* hash anchoring
+
+---
+
+## IPFS Module
+
+Handles:
+
+* encrypted uploads
+* CID generation
+* decentralized storage
+
+---
+
+# 🔐 Encryption Strategy
+
+Sensitive medical data is encrypted before storage.
+
+## Stored On-Chain
+
+* credential hash
+* timestamps
+* issuer signature
+* revocation status
+
+---
+
+## Stored Off-Chain
+
+* encrypted vaccine metadata
+* medical documents
+* QR payload metadata
+
+---
+
+# 🛡 Security Practices
+
+## Backend Security
+
+* rate limiting
+* JWT authentication
+* RBAC authorization
+* input validation
+* encrypted IPFS uploads
+* audit logging
+* nonce-based wallet auth
+
+---
+
+# 📦 Docker Setup
+
+## Start Services
+
+```bash id="w5uq1u"
+docker-compose up
+```
+
+---
+
+## Services
+
+* backend API
+* PostgreSQL
+* Redis
+
+---
+
+# ☁️ Deployment Recommendations
+
+## Backend Hosting
+
+* Railway
+* Render
+* AWS ECS
+* DigitalOcean
+
+---
+
+## Database
+
+* Supabase
+* Neon
+* AWS RDS
+
+---
+
+## Redis
+
+* Upstash
+* Redis Cloud
+
+---
+
+# 🔄 CI/CD
+
+Recommended workflow:
+
+1. lint
+2. unit tests
+3. integration tests
+4. build validation
+5. docker image build
+6. deployment
+
+---
+
+# 📊 Future Backend Features
+
+* offline verification sync
+* AI fraud detection
+* selective disclosure
+* ZK-proof support
+* multi-chain verification
+* biometric integrations
+* notification service
+* analytics engine
+
+---
+
+# 🧭 Roadmap
+
+## Phase 1
+
+* wallet auth
+* issuer registry
+* credential issuance
+* QR verification
+
+---
+
+## Phase 2
+
+* DID integration
+* revocation registry
+* guardian delegation
+* analytics
+
+---
+
+## Phase 3
+
+* mobile support
+* AI fraud detection
+* offline verification
+* interoperability
+
+---
+
+# 🤝 Contributing
+
+We welcome contributions in:
+
+* backend engineering
+* blockchain integration
+* healthcare systems
+* decentralized identity
+* security auditing
+* DevOps
+
+---
+
+# 📄 License
+
+MIT License
+
+---
+
+# 🌍 Vision
+
+HealthBond aims to become a decentralized public health verification infrastructure enabling secure, privacy-preserving, and globally verifiable vaccination credentials powered by Stellar blockchain technology.
